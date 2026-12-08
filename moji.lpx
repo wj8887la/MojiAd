@@ -1,0 +1,45 @@
+#!name=墨迹天气去广告·干净版
+#!desc=开屏/首页浮窗/信息流商品/短视频流/时景推广/广告SDK域名下发，全清 + 会员解锁。合并 ddgksf2013 与 fmz200 两家现行维护版的拦截面。导入后建议清一次墨迹缓存（或重装）再生效彻底。
+#!author=Muse（合并整理自 @ddgksf2013、@fmz200 奶思）
+#!date=2026-12-08
+
+[Rule]
+# 广告接口 / 开屏接口 / 广告素材 CDN / 日志追踪
+DOMAIN, ad.api.moji.com, REJECT
+DOMAIN, adlaunch.moji.com, REJECT
+DOMAIN, ads.mojicdn.com, REJECT
+DOMAIN, v1.log.moji.com, REJECT
+DOMAIN-KEYWORD, me.api.moji.com, REJECT
+DOMAIN-SUFFIX, fds.api.moji.com, REJECT
+DOMAIN-SUFFIX, app.moji001.com, REJECT
+DOMAIN-SUFFIX, ugc.moji001.com, REJECT
+DOMAIN-SUFFIX, cdn.moji002.com, REJECT
+DOMAIN-SUFFIX, cdn2.moji002.com, REJECT
+# 激进项：cdn.moji.com 整域拦截（fmz200 维护版同款）。天气数据走 api.moji.com 不受影响；
+# 若发现个别图片/背景加载不出来，删这一行即可
+DOMAIN-SUFFIX, cdn.moji.com, REJECT
+
+[Rewrite]
+# 首页顶部浮窗推广
+^https?:\/\/.*api\.moji\.com\/flycard\/flyCard reject-200
+# 首页底部短视频流
+^https?:\/\/.*api\.moji\.com\/shortvideo reject-200
+# 信息流商品推广
+^https?:\/\/.*api\.moji\.com\/json\/advertising_goods reject-200
+# 时景发现页推广流
+^https?:\/\/.*api\.moji\.com\/forum reject-200
+# 时景关注推荐
+^https?:\/\/.*api\.moji\.com\/user\/dynamic_v\d\/json\/someone_interest reject-200
+# 开屏广告素材图（oss4bpc 日期路径）
+^https?:\/\/oss4bpc\.moji\.com\/.\d+\/.\d+\/.\d+\/.+\.jpg reject
+# 字节穿山甲 SDK 域名下发（对所有字节系 App 生效；抖音等异常时删这一行）
+^https:\/\/tnc.*zijieapi\.com\/get_domains reject-200
+
+[Script]
+# 「我的」页面入口净化（脚本托管在作者的 Worker 上，导入即用）
+http-response ^https?:\/\/.*api\.moji\.com\/json\/entrance\/list script-path=https://cdn.jsdelivr.net/gh/wj8887la/MojiAd@main/moji.js, requires-body=true, tag=墨迹入口净化
+
+http-response ^https?:\/\/.*moji\.com\/.*(member|vip|profile|get_info|homepage|personal|pay|user|center|flycard|shortvideo).* script-path=https://cdn.jsdelivr.net/gh/wj8887la/MojiAd@main/moji_vip.js, requires-body=true, tag=墨迹会员解锁
+
+[Mitm]
+hostname = *.moji.com, tnc*-*.zijieapi.com
