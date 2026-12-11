@@ -1,5 +1,5 @@
 #!name=百度输入法去广告·干净版
-#!desc=开屏/活动中心/AI侃侃/广告素材/推送广告域名全清 + 会员与皮肤本地解锁，配置下发 logo 字段净化（本地内置工具栏入口网络层去不掉）。合并 fmz200/chxm1023/Keywos 现行拦截面。导入后清一次百度输入法缓存或重装；云联想/云词库不拦截不解密。
+#!desc=开屏/活动中心/AI侃侃/广告素材/推送广告域名全清 + 会员与皮肤本地解锁v2（会员状态全覆盖+到期2099，套餐价不改），配置下发 logo 字段净化（本地内置工具栏入口网络层去不掉）。合并 fmz200/chxm1023/Keywos 现行拦截面。导入后清一次百度输入法缓存或重装；云联想/云词库不拦截不解密。
 #!author=Muse（合并整理自 @fmz200 奶思、@chxm1023、@Keywos）
 #!date=2026-12-12
 
@@ -36,7 +36,7 @@ DOMAIN-SUFFIX, tuisong.baidu.com, REJECT
 ^https?:\/\/(r6\.mo|res\.mi)\.baidu\.com\/.*advertisement reject-200
 
 [Script]
-http-response ^https?:\/\/(mime\.baidu\.com|[^\/]*\.baidu\.com)\/[^?]*?(vip|member|skin|theme|user|profile|account|mine|home|index|entrance|menu|discover|banner|popup|splash|config|mall|shop|store|privilege|rights|benefit|toolbar|keyboard|layout|tool|setting|activity|custom_page) script-path=https://cdn.jsdelivr.net/gh/wj8887la/MojiAd@main/baidu.js, requires-body=true, tag=百度会员皮肤解锁
+http-response ^https?:\/\/(mime\.baidu\.com\/|[^\/]*\.baidu\.com\/[^?]*?(vip|member|skin|theme|user|profile|account|mine|home|index|entrance|menu|discover|banner|popup|splash|config|mall|shop|store|privilege|rights|benefit|equity|welfare|toolbar|keyboard|layout|tool|setting|activity|custom_page|pay|subscribe|subscription|iap|order|goods|product|commerce|center|personal|info|detail|status|h5)) script-path=https://raw.githubusercontent.com/wj8887la/MojiAd/b2546bb/baidu.js, requires-body=true, tag=百度会员皮肤解锁
 
 [Mitm]
-hostname = mime.baidu.com, res.mi.baidu.com, r6.mo.baidu.com
+hostname = *.baidu.com
