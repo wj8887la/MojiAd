@@ -98,9 +98,9 @@ request if ${url} ~= /^https?:\/\/h5api\.sginput\.qq\.com\/v\d\/gcenter\/ios\/ho
 
 [Script]
 # 加密广告载荷选择性 404（仅 octet-stream 二进制载荷，其余放行）
-http-response ^https?:\/\/sec\.sginput\.qq\.com\/q script-path=https://cdn.jsdelivr.net/gh/wj8887la/MojiAd@f47ec635cd249f59288f4b712d619760dc0a84f3/sogou.js, requires-body=false, tag=搜狗加密广告拦截
+http-response ^https?:\/\/sec\.sginput\.qq\.com\/q script-path=https://cdn.jsdelivr.net/gh/wj8887la/MojiAd@cf8149d64f6338f301c9b880b4935f4a7dbcd8aa/sogou.js, requires-body=false, tag=搜狗加密广告拦截
 # 会员/皮肤/首页明文 JSON：会员状态伪装 + 皮肤已购 + 广告数组/推广入口净化
-http-response ^https?:\/\/[^\/]*(sginput\.qq\.com|shouji\.sogou\.com|ios\.sogou\.com|pinyin\.sogou\.com)\/[^?]*?(vip|member|skin|theme|user|profile|account|mine|home|index|entrance|menu|discover|gcenter|banner|popup|splash|config|mall|shop|store|privilege|rights|benefit|toolbar|keyboard|layout|tool|setting) script-path=https://cdn.jsdelivr.net/gh/wj8887la/MojiAd@f47ec635cd249f59288f4b712d619760dc0a84f3/sogou.js, requires-body=true, tag=搜狗会员皮肤解锁
+http-response ^https?:\/\/(pinyin\.sginput\.qq\.com\/h5\/|[^\/]*(sginput\.qq\.com|shouji\.sogou\.com|ios\.sogou\.com|pinyin\.sogou\.com)\/[^?]*?(vip|member|skin|theme|user|profile|account|mine|home|index|entrance|menu|discover|gcenter|banner|popup|splash|config|mall|shop|store|privilege|rights|benefit|toolbar|keyboard|layout|tool|setting)) script-path=https://cdn.jsdelivr.net/gh/wj8887la/MojiAd@cf8149d64f6338f301c9b880b4935f4a7dbcd8aa/sogou.js, requires-body=true, tag=搜狗会员皮肤解锁
 
 [Mitm]
-hostname = *.sginput.qq.com, shouji.sogou.com, business-cdn.shouji.sogou.com, indivi-cdn.shouji.sogou.com, srv.android.shouji.sogou.com, ios.sogou.com, android.sogou.com, pinyin.sogou.com
+hostname = *.sginput.qq.com, shouji.sogou.com, business-cdn.shouji.sogou.com, indivi-cdn.shouji.sogou.com, srv.android.shouji.sogou.com, srv.ios.shouji.sogou.com, ios.sogou.com, android.sogou.com, pinyin.sogou.com
