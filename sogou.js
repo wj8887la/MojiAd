@@ -10,6 +10,12 @@
 //    广告数组清空、推广入口（游戏中心/福利/看广告等）剔除。
 //    只改已存在的字段，不凭空造字段，避免误伤价格/等级等无关数值。
 //
+// 键盘左上角 S logo：它是键盘本地内置的菜单/设置入口（皮肤/本地资源绘制，
+// 工具栏管理里不可移除），不是网络下发的图片，网络层无法保证去掉。
+// 本脚本做网络层最大努力：配置 JSON 里若有 logo 显示开关置假、logo/品牌
+// 图片字段清空、工具栏条目中 logo 类条目剔除——配置下发的那部分能清；
+// 仍显示即本地资源，只能靠简洁模式（隐藏整条工具栏）或极简皮肤淡化。
+//
 // 效果边界：解锁的是客户端本地校验（会员显示、皮肤已购态、去广告开关）；
 // 服务端二次校验的权益（汪汪豆余额、付费皮肤服务端下发、云同步额度等）
 // 不保证，见 README。
@@ -77,8 +83,16 @@
   // 广告数组：清空（键名须含 ad/banner/popup/splash/promotion 语义）
   var AD_ARRAY = /(^|_)(ads?|advert\w*|banners?|popups?|splash\w*|promotions?|promo)(_|$|list|items|data)/i;
 
+  // S logo 显示开关：置假（配置下发语境）
+  var LOGO_FLAG = /^(show_?logo|logo_?show|logo_?visible|show_?s_?logo|s_?logo_?show|show_?brand|brand_?show|logo_?enable|enable_?logo|show_?toolbar_?logo|toolbar_?logo_?show|show_?sogou_?logo|sogou_?logo_?show)$/i;
+  // S logo / 品牌图片字段：清空（仅字符串 URL/路径值）
+  var LOGO_URL = /^(logo_?url|logo_?icon|logo_?img|logo_?image|brand_?logo|s_?logo|sogou_?logo|toolbar_?logo|logo_?path)$/i;
+
   // 推广入口剔除（仅数组条目的名称命中时）
   var ENTRY_DROP = /游戏中心|福利中心|领汪汪豆|看广告|免费领|广告|推广|抽奖|红包雨|赚钱|金币任务/;
+  // 工具栏 logo 条目剔除（条目 id/type/key/code/action 命中，或名称就是 S/搜狗logo）
+  var ENTRY_LOGO_ID = /^(sogou_?logo|s_?logo|logo|brand|toolbar_?logo|menu_?logo)$/i;
+  var ENTRY_LOGO_NAME = /^(S|搜狗logo|搜狗图标)$/i;
 
   var budget = 30000;
   function walk(node, depth) {
@@ -104,13 +118,18 @@
           node[key] = v.filter(function (it) {
             if (!it || typeof it !== "object") return true;
             var name = it.title || it.name || it.text || it.label || "";
-            return !(typeof name === "string" && ENTRY_DROP.test(name));
+            if (typeof name === "string" && (ENTRY_DROP.test(name) || ENTRY_LOGO_NAME.test(name.replace(/\s+/g, "")))) return false;
+            var ident = it.id || it.type || it.key || it.code || it.action || "";
+            if (typeof ident === "string" && ENTRY_LOGO_ID.test(ident)) return false;
+            return true;
           });
         }
         walk(node[key], depth + 1);
         continue;
       }
-      if (VIP_TRUE.test(key) && isBoolLike(v)) setBoolLike(node, key, true);
+      if (LOGO_FLAG.test(key) && isBoolLike(v)) setBoolLike(node, key, false);
+      else if (LOGO_URL.test(key) && typeof v === "string" && v) node[key] = "";
+      else if (VIP_TRUE.test(key) && isBoolLike(v)) setBoolLike(node, key, true);
       else if (VIP_ONLY.test(key) && isBoolLike(v)) setBoolLike(node, key, false);
       else if (OWNED.test(key) && isBoolLike(v)) setBoolLike(node, key, true);
       else if (AD_FLAG.test(key) && isBoolLike(v)) setBoolLike(node, key, false);
