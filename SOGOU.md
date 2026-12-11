@@ -20,6 +20,7 @@ https://cdn.jsdelivr.net/gh/wj8887la/MojiAd@main/sogou.quanx.conf
 - 推送/运营下发域名 + 搜狗广告联盟/统计域名群（78 条）
 - 首页/我的页推广入口（游戏中心、福利、看广告等）、广告数组、广告开关
 - 配置下发的 S logo 字段（显示开关、logo 图片、工具栏 logo 条目）净化
+- 皮肤商城 H5（pinyin.sginput.qq.com/h5 全路径）：皮肤商品价格置 0、payment/vipOnly/newVipType 已购三字段强制改写并补齐缺失、购买状态/收费类型枚举改写、嵌套 JSON 与 JSONP 同样处理、皮肤包下载域名 download.sginput.qq.com 重写到 srv.ios.shouji.sogou.com
 
 ## 键盘左上角 S 图标（说清）
 
